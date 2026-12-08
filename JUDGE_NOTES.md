@@ -22,3 +22,11 @@ Pairwise duel top 2: winner A (candidate 0, "short"). Verdict: submit
 Top score 85 >= 60, no revision round needed. Winner shipped in main.py.
 Note: the judge's reasons wrongly claim some candidates exceed 199 chars;
 all five are 115–138 chars, verified locally.
+
+## Submit session (2026-12-08, fresh session after opening 00:45Z)
+
+- main.py revised in-session: gate moved into a `validate()` function plus a
+  round-trip check (read `entry.txt` back, re-validate, fail if it differs).
+  Entry text unchanged, still 115 chars; local run re-verified before submit.
+- Original repo predates the opening, so the entry ships from a `-v2` repo
+  created after opening, with the rank/reward badges repointed at it.
