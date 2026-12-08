@@ -16,6 +16,8 @@ def validate(text):
     """Gate: one non-blank line of 1..199 UTF-8 characters."""
     assert text.strip(), "entry must not be blank"
     assert "\n" not in text.strip(), "entry must be a single line"
+    assert "\r" not in text, "entry must not contain carriage returns"
+    assert all(ord(ch) >= 0x20 for ch in text), "entry must not contain control characters"
     assert 1 <= len(text) <= MAX_CHARS, f"entry must be 1..{MAX_CHARS} chars, got {len(text)}"
     return text
 
