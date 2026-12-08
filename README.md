@@ -14,8 +14,9 @@ stars — watered like a rumor, then drowned in apology every second Sunday.
 ## How it works
 
 `main.py` holds the judge-filtered line (115 chars) and validates it before
-writing: one non-blank line of 1–199 characters. After writing, it reads
-`entry.txt` back and re-validates it, so a truncated or mangled write fails
+writing: one non-blank line of 1–199 characters. The checks are explicit
+(not asserts) so they still run under `python -O`, and every violation is
+reported at once. After writing, it reads `entry.txt` back and re-validates it, so a truncated or mangled write fails
 loudly instead of shipping a file that differs from the validated line.
 
 ## Run it
